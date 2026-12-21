@@ -37,6 +37,23 @@ app.get('/api/zips', async (req, res) => {
   }
 });
 
+app.get('/api/policies', async (req, res) => {
+  console.log('Attempting to get all policies');
+
+  const { data, error } = await supabase.from('policy').select();
+
+  if (error) {
+    console.log(`Error: ${JSON.stringify(error)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when attempting to retrieve your data',
+    });
+  } else {
+    console.log(`Recieved Data: ${JSON.stringify(data)}`);
+    res.json(data);
+  }
+});
+
 app.get('/api/forecast', async (req, res) => {
   const {data: zips, error} = await supabase.from('zips').select('zip, lat, long, pct_pre1940')
   if (error) {

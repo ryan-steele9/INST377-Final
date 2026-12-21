@@ -1,0 +1,30 @@
+<html>
+    <head>
+        <title>Portfolio</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+        <nav>
+            <ul>
+                <li><a href=index.html>Map</a></li>
+                <li><a href=portfolio.html>Mock Portfolio</a></li>
+                <li><a href=about.html>About</a></li>
+            </ul>
+        </nav>
+        <h1>Mock Portfolio of Insured Policies</h1>
+        <p id="summary"></p>
+
+        <div class="chart-box">
+            <canvas id="tierChart"></canvas>
+        </div>
+
+        <table id="highRiskTable">
+            <thead><tr><th>Policy ID</th><th>Zip</th><th>Year Built</th><th>Insured Value</th><th>Score</th></tr></thead>
+            <tbody id="rows"></tbody>
+        </table>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="portfolio.js"></script>
+    </body>
+</html>

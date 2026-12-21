@@ -1,0 +1,64 @@
+<html>
+    <head>
+        <title>About</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <nav>
+            <ul>
+                <li><a href=index.html>Map</a></li>
+                <li><a href=portfolio.html>Mock Portfolio</a></li>
+                <li><a href=about.html>About</a></li>
+            </ul>
+        </nav>
+        <main>
+            <h1>About</h1>
+
+            <h2>About the Project</h2>
+            <ul>
+                <li>
+                    This web app provides a winter weather risk index by zip code for the Boston area (79 zips within 10 miles of downtown).
+                </li>
+                <li>
+                    This product is aimed at assisting Underwriting, Claims, and Actuarial/Pricing teams at insurance companies,
+                    helping them write better business, asess claims better, and more accurately price policies.
+                </li>
+                <li>
+                    This project aims to answer: Which areas, and how much of our book, face winter damage risk in the next 7 days?
+                </li>
+            </ul>
+
+            <h2>How the Risk Score Works</h2>
+            <ul><li>Hazard x Vulnerability</li></ul>
+            <table id="aboutTable">
+                <thead><tr><th>Hazard</th><th>Condition</th><th>Points</th></tr></thead>
+                <tbody>
+                    <tr><td>Pipe Freeze</td><td>Daily low &le; 20°F</td><td>3</td></tr>
+                    <tr><td>Freeze-thaw (ice dams)</td><td>Low &lt; 32°F and high &gt; 32°F</td><td>2</td></tr>
+                    <tr><td>Snow</td><td>Daily snowfall</td><td>1 per inch, max 5</td></tr>
+                    <tr><td>Freezing rain/drizzle</td><td>Weather codes 56, 57, 66, 67</td><td>4</td></tr>
+                </tbody>
+            </table>
+            <ul>
+                <li>Vulnerability: the score = hazard x (1 + share of homes built before 1940). Older housing means worse insulation and older plumbing.</li>
+                <li>Low &lt; 3, Moderate 3-10, High &ge; 10</li>
+            </ul>
+
+            <h2>How to Read the Map</h2>
+            <ul>
+                <li>Each circle is a zip code, colored by tier</li>
+                <li>Click a circle to see its score</li>
+                <li>Use the slider to step through the 7-day forecast</li>
+                <li>Portfolio page totals insured value by tier and lists the riskiest policies</li>
+            </ul>
+
+            <h2>Data Sources</h2>
+            <ul>
+                <li><a href="https://open-meteo.com/">Open-Meteo Forecast</a>The daily 7-day forecast (low and high temperature, snowfall, weather codes)</li>
+                <li><a href="https://www.census.gov/programs-surveys/acs">Census ACS 2024 5-Year</a>U.S. Census Bureau ACS 2024 5-Year: tables B25034 (year structure built) and B25002 (occupancy status)</li>
+                <li><a href="https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html">Census Gazetteer Files</a>Census 2024 Gazetteer ZCTA file: zip center points</li>
+                <li>Policies are synthetic, generated with a fixed random seed (NOT real data)</li>
+            </ul>
+        </main>
+    </body>
+</html>

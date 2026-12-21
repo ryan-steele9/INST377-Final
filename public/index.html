@@ -13,16 +13,23 @@
                 <li><a href=about.html>About</a></li>
             </ul>
         </nav>
-        <h1>Map of Weather Risks to Homes</h1>
+        <main>
+            <h1>Map of Weather Risks to Homes</h1>
 
-        <input type="range" min="0" max="6" value="0" id="daySlider">
-        <label for="daySlider">Forecast Day:</label>
-        <span id="dayLabel">
-
-        </span>
-        <div id="map">
-
-        </div>
+            <div class="controls">
+                <input type="range" min="0" max="6" value="0" id="daySlider">
+                <label for="daySlider">Forecast Day:</label>
+                <span id="dayLabel">
+            </div>
+    
+            </span>
+            <div id="map"></div>
+            <div class="legend">
+                <span class="swatch low"></span> Low (&lt; 3)
+                <span class="swatch mod"></span> Moderate (3–10)
+                <span class="swatch high"></span> High (&ge; 10)
+            </div>
+        </main>
 
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script src="map.js"></script>

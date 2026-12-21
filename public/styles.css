@@ -1,3 +1,131 @@
+* { box-sizing: border-box; }
+
 #map {
-    height: 600px;
+    height: 65vh;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+:root {
+    --low: #2e7d32;
+    --mod: #f57c00;
+    --high: #c62828;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    color: #222;
+    background: #f6f7f9;
+}
+
+nav {
+    background: #12244f;
+    padding: 0.75rem 1.5rem;
+}
+
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+h2 {
+    margin-top: 2rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.25rem;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+#daySlider {
+    width: 250px;
+}
+
+#dayLabel {
+    font-weight: 700;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.75rem;
+}
+
+.swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+}
+
+.swatch.low {
+    background: var(--low);
+}
+
+.swatch.mod {
+    background: var(--mod);
+}
+
+.swatch.high {
+    background: var(--high);
+}
+
+#summary {
+    background: white;
+    border-left: 4px solid var(--high);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+}
+
+.chart-box {
+    max-width: 700px;
+    margin: 1.5rem auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+th {
+    background: #1f2a44;
+    color: white;
+}
+
+th, td {
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e3e3e3;
 }
